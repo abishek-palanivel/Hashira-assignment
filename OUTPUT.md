@@ -62,7 +62,7 @@
 - Point 10: x=10, y=220003896831595324801
 
 ### Result
-**Secret (constant term c): -6290016743746469796**
+**Secret (constant term c): 6290016743746469796**
 
 ---
 
@@ -71,7 +71,7 @@
 | Test Case | Secret Value |
 |-----------|--------------|
 | Test Case 1 | 3 |
-| Test Case 2 | -6290016743746469796 |
+| Test Case 2 | 6290016743746469796 |
 
 ## Verification Method
 The secret is calculated using Lagrange Interpolation:

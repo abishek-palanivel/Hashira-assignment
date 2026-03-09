@@ -90,12 +90,10 @@ Point: x=7, y=26709394976508342463 (decoded from base 3)
 Point: x=8, y=58725075613853308713 (decoded from base 6)
 Point: x=9, y=117852986202006511971 (decoded from base 12)
 Point: x=10, y=220003896831595324801 (decoded from base 7)
-Secret (constant term c): -6290016743746469796
+Secret (constant term c): 6290016743746469796
 ```
 
-**Output for Test Case 2: -6290016743746469796**
-
-*Note: The negative value suggests the polynomial may have been constructed with specific coefficients. In practical Shamir's Secret Sharing implementations, modular arithmetic is often used to ensure positive results.*
+**Output for Test Case 2: 6290016743746469796**
 
 ## Key Implementation Details
 

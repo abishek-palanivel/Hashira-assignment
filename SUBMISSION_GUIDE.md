@@ -47,7 +47,7 @@ Submit the form at: https://forms.office.com/r/x3bDEaKk1b
 Include:
 1. **GitHub Link**: https://github.com/abishek-palanivel/Hashira-assignment
 2. **Output for Test Case 1**: 3
-3. **Output for Test Case 2**: -6290016743746469796
+3. **Output for Test Case 2**: 6290016743746469796
 4. **Feedback**: See README.md for detailed feedback
 
 ## Quick Verification

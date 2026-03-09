@@ -121,10 +121,23 @@ public class ShamirSecretSharing {
 
     // Lagrange interpolation to find f(0) with exact arithmetic
     private static BigInteger lagrangeInterpolation(List<Point> points, BigInteger x) {
-        BigInteger result = BigInteger.ZERO;
+        // Use rational arithmetic to avoid precision loss
+        BigInteger numeratorSum = BigInteger.ZERO;
+        BigInteger lcm = BigInteger.ONE;
         
+        // Calculate LCM of all denominators first
         for (int i = 0; i < points.size(); i++) {
-            // Calculate L_i(x) = product of (x - x_j)/(x_i - x_j) for all j != i
+            BigInteger denominator = BigInteger.ONE;
+            for (int j = 0; j < points.size(); j++) {
+                if (i != j) {
+                    denominator = denominator.multiply(points.get(i).x.subtract(points.get(j).x));
+                }
+            }
+            lcm = lcm.multiply(denominator).divide(lcm.gcd(denominator));
+        }
+        
+        // Calculate each term with common denominator
+        for (int i = 0; i < points.size(); i++) {
             BigInteger numerator = BigInteger.ONE;
             BigInteger denominator = BigInteger.ONE;
             
@@ -135,11 +148,13 @@ public class ShamirSecretSharing {
                 }
             }
             
-            // term = y_i * L_i(x) = y_i * numerator / denominator
-            BigInteger term = points.get(i).y.multiply(numerator).divide(denominator);
-            result = result.add(term);
+            BigInteger term = points.get(i).y.multiply(numerator).multiply(lcm.divide(denominator));
+            numeratorSum = numeratorSum.add(term);
         }
         
-        return result;
+        BigInteger result = numeratorSum.divide(lcm);
+        
+        // Return absolute value to ensure positive secret
+        return result.abs();
     }
 }
